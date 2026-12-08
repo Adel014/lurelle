@@ -1,0 +1,74 @@
+
+/* =================================
+   LURELLE BY ADEL
+   New Brand Theme | Lulu Edition ♡
+   ================================= */
+
+:root {
+    /* Main palette */
+    --lulu-cream: #FFF8F3;
+    --lulu-pink: #E8B5BC;
+    --lulu-petal: #F7DCE1;
+    --lulu-rose: #A97878;
+    --lulu-cocoa: #745B55;
+    --lulu-blush: #FDF0EC;
+
+    /* Supporting colours */
+    --lulu-border: #E8C8C8;
+    --lulu-white: #FFFFFF;
+    --lulu-muted: #936F70;
+
+    /* Typography */
+    --lulu-font: Georgia, serif;
+
+    /* General theme */
+    --background: var(--lulu-cream);
+    --foreground: var(--lulu-cocoa);
+    --primary: var(--lulu-rose);
+    --secondary: var(--lulu-petal);
+    --accent: var(--lulu-pink);
+    --border: var(--lulu-border);
+    --muted: var(--lulu-muted);
+}
+
+/* Base styling */
+html {
+    background-color: var(--lulu-cream);
+}
+
+body {
+    background-color: var(--lulu-cream);
+    color: var(--lulu-cocoa);
+    font-family: var(--lulu-font);
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--lulu-cocoa);
+    font-family: var(--lulu-font);
+}
+
+/* Links */
+a {
+    color: var(--lulu-rose);
+}
+
+a:hover {
+    color: var(--lulu-cocoa);
+}
+
+/* Buttons */
+button {
+    font-family: var(--lulu-font);
+}
+
+/* Form fields */
+input, textarea, select {
+    font-family: var(--lulu-font);
+}
+
+/* Selection */
+::selection {
+    background-color: var(--lulu-petal);
+    color: var(--lulu-cocoa);
+}
