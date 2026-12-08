@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Custom Orders ♡ | Lurelle by Adel</title>
+
+<link rel="icon" type="image/png" href="lulu-favicon.png">
+
+<style>
+
+/* =========================================
+   LURELLE BY ADEL
+   LULU'S BRAND THEME ♡
+========================================= */
+
+:root {
+    --cream: #FFF8F3;
+    --pink: #E8B5BC;
+    --petal: #F7DCE1;
+    --rose: #A97878;
+    --cocoa: #745B55;
+    --blush: #FDF0EC;
+    --border: #E8C8C8;
+    --white: #FFFFFF;
+    --muted: #936F70;
+}
+
+/* GENERAL PAGE */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--cream);
+    color: var(--cocoa);
+    font-family: Georgia, serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* HAMBURGER */
+
+.menu-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1001;
+
+    background-color: var(--rose);
+    color: var(--white);
+
+    border: 1px solid var(--border);
+    padding: 11px 17px;
+    border-radius: 25px;
+
+    font-size: 20px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.2s ease;
+}
+
+.menu-button:hover {
+    background-color: var(--cocoa);
+    transform: translateY(-2px);
+}
+
+/* MENU */
+
+#menu {
+    position: fixed;
+    top: 0;
+    left: -270px;
+
+    width: 250px;
+    height: 100%;
+
+    background-color: var(--blush);
+    padding-top: 90px;
+
+    box-shadow:
+        5px 0 15px
+        rgba(116, 91, 85, 0.15);
+
+    transition: left 0.4s ease;
+    z-index: 1000;
+}
+
+#menu.open {
+    left: 0;
+}
+
+#menu a {
+    display: block;
+    padding: 18px 25px;
+
+    color: var(--cocoa);
+    text-decoration: none;
+    font-size: 18px;
+
+    transition:
+        background-color 0.2s ease,
+        padding-left 0.2s ease;
+}
+
+#menu a:hover {
+    background-color: var(--petal);
+    color: var(--rose);
+    padding-left: 32px;
+}
+
+/* PAGE */
+
+section {
+    padding: 100px 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 40px;
+    font-weight: normal;
+    color: var(--cocoa);
+    margin-bottom: 18px;
+}
+
+.intro {
+    max-width: 650px;
+    margin: 0 auto 45px;
+
+    line-height: 1.8;
+    font-size: 17px;
+    color: var(--muted);
+}
+
+/* DECORATIVE DIVIDER */
+
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    margin: 0 auto 40px;
+
+    color: var(--rose);
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    width: 75px;
+    height: 1px;
+    background-color: var(--border);
+}
+
+/* CUSTOM ORDER CARD */
+
+.order-card {
+    max-width: 620px;
+    margin: auto;
+    padding: 38px;
+
+    background-color: var(--petal);
+
+    border: 1px solid var(--border);
+    border-radius: 30px;
+
+    box-shadow:
+        0 8px 25px
+        rgba(116, 91, 85, 0.07);
+}
+
+.order-card h2 {
+    font-weight: normal;
+    font-size: 25px;
+    color: var(--cocoa);
+
+    margin: 0 0 25px;
+    line-height: 1.5;
+}
+
+/* FORM */
+
+.order-form {
+    background-color: var(--blush);
+
+    padding: 30px;
+
+    border: 1px solid var(--border);
+    border-radius: 23px;
+
+    text-align: left;
+}
+
+.order-form label {
+    display: block;
+    margin-top: 19px;
+
+    font-weight: normal;
+    color: var(--cocoa);
+}
+
+.order-form input,
+.order-form textarea {
+    display: block;
+    width: 100%;
+
+    padding: 13px;
+    margin-top: 8px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background-color: var(--white);
+    color: var(--cocoa);
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.order-form input::placeholder,
+.order-form textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.75;
+}
+
+.order-form input:focus,
+.order-form textarea:focus {
+    outline: none;
+
+    border-color: var(--rose);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(232, 181, 188, 0.25);
+}
+
+.order-form textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+/* FILE INPUT */
+
+.order-form input[type="file"] {
+    background-color: var(--white);
+    padding: 12px;
+    cursor: pointer;
+}
+
+.order-form input[type="file"]::file-selector-button {
+    background-color: var(--petal);
+    color: var(--cocoa);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    padding: 8px 12px;
+    margin-right: 10px;
+
+    font-family: Georgia, serif;
+    cursor: pointer;
+}
+
+/* SUBMIT BUTTON */
+
+.submit-button {
+    display: block;
+
+    margin: 28px auto 0;
+
+    background-color: var(--rose);
+    color: var(--white);
+
+    border: 1px solid var(--rose);
+    padding: 14px 28px;
+
+    border-radius: 25px;
+
+    cursor: pointer;
+
+    font-family: Georgia, serif;
+    font-size: 16px;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.2s ease;
+}
+
+.submit-button:hover {
+    background-color: var(--cocoa);
+    border-color: var(--cocoa);
+
+    transform: translateY(-2px);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    section {
+        padding: 85px 15px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .intro {
+        font-size: 16px;
+    }
+
+    .order-card {
+        padding: 20px;
+    }
+
+    .order-form {
+        padding: 20px;
+    }
+
+    .order-card h2 {
+        font-size: 22px;
+    }
+
+    .divider::before,
+    .divider::after {
+        width: 45px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HAMBURGER BUTTON -->
+
+<button
+    class="menu-button"
+    onclick="toggleMenu()"
+    aria-label="Open menu">
+
+    ☰
+
+</button>
+
+<!-- MENU -->
+
+<div id="menu">
+
+    <a href="index.html">
+        Home
+    </a>
+
+    <a href="about.html">
+        About
+    </a>
+
+    <a href="blog.html">
+        Blog🌸
+    </a>
+
+    <a href="patterns.html">
+        Patterns🧶
+    </a>
+
+    <a href="collection.html">
+        Collection
+    </a>
+
+    <a href="custom-orders.html">
+        Custom Orders
+    </a>
+
+    <a href="contact.html">
+        Contact
+    </a>
+
+    <a href="haven.html">
+        Lurelle Haven
+    </a>
+
+</div>
+
+<!-- CUSTOM ORDERS -->
+
+<section>
+
+    <h1>
+        ♡ Custom Orders
+    </h1>
+
+    <p class="intro">
+
+        Have something specific in mind?
+
+        Tell Lurelle what you're imagining and
+        let's create something that's uniquely yours. 🧶
+
+    </p>
+
+    <div class="divider">
+        ✦ ♡ ✦
+    </div>
+
+    <div class="order-card">
+
+        <h2>
+            ✦ create something that's truly yours
+        </h2>
+
+        <form
+            class="order-form"
+            onsubmit="submitCustomOrder(event)">
+
+            <!-- NAME -->
+
+            <label>
+                Your name
+            </label>
+
+            <input
+                type="text"
+                id="customName"
+                placeholder="Your name"
+                required
+            >
+
+            <!-- EMAIL -->
+
+            <label>
+                Email
+            </label>
+
+            <input
+                type="email"
+                id="customEmail"
+                placeholder="Your email"
+                required
+            >
+
+            <!-- ITEM -->
+
+            <label>
+                What would you like made?
+            </label>
+
+            <input
+                type="text"
+                id="customItem"
+                placeholder="e.g. ruffle hat, star bag, mini skirt..."
+                required
+            >
+
+            <!-- COLOUR -->
+
+            <label>
+                Preferred colour
+            </label>
+
+            <input
+                type="text"
+                id="customColour"
+                placeholder="e.g. ivory, pink, blue..."
+            >
+
+            <!-- SIZE -->
+
+            <label>
+                Preferred size
+            </label>
+
+            <input
+                type="text"
+                id="customSize"
+                placeholder="Tell us the size you need"
+            >
+
+            <!-- DESCRIPTION -->
+
+            <label>
+                Tell us about your idea
+            </label>
+
+            <textarea
+                id="customDescription"
+                placeholder="Describe what you'd like..."
+            ></textarea>
+
+            <!-- PHOTO -->
+
+            <label>
+                📸 Add a reference photo (optional)
+            </label>
+
+            <input
+                type="file"
+                id="customPhoto"
+                accept="image/*"
+                capture="environment"
+            >
+
+            <!-- EXTRA NOTE -->
+
+            <label>
+                Anything else?
+            </label>
+
+            <textarea
+                id="customNote"
+                placeholder="Any extra details or requests?"
+            ></textarea>
+
+            <!-- SUBMIT -->
+
+            <button
+                class="submit-button"
+                type="submit">
+
+                Send Custom Request
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<script>
+
+/* MENU */
+
+function toggleMenu() {
+
+    document
+        .getElementById("menu")
+        .classList
+        .toggle("open");
+
+}
+
+/* SUPABASE */
+
+const SUPABASE_URL =
+    "https://ljzydmylrayqdvuxtzps.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_RNQQFOqPdrKbLd6HiMSmwg_6UUNBZqg";
+
+/* SUBMIT CUSTOM ORDER */
+
+async function submitCustomOrder(event) {
+
+    event.preventDefault();
+
+    /* GET FORM VALUES */
+
+    var name =
+        document
+            .getElementById("customName")
+            .value
+            .trim();
+
+    var email =
+        document
+            .getElementById("customEmail")
+            .value
+            .trim();
+
+    var item =
+        document
+            .getElementById("customItem")
+            .value
+            .trim();
+
+    var colour =
+        document
+            .getElementById("customColour")
+            .value
+            .trim();
+
+    var size =
+        document
+            .getElementById("customSize")
+            .value
+            .trim();
+
+    var description =
+        document
+            .getElementById("customDescription")
+            .value
+            .trim();
+
+    var note =
+        document
+            .getElementById("customNote")
+            .value
+            .trim();
+
+    /* BASIC VALIDATION */
+
+    if (
+        !name ||
+        !email ||
+        !item
+    ) {
+
+        alert(
+            "Please fill in your name, email and item. ♡"
+        );
+
+        return;
+
+    }
+
+    try {
+
+        /* SEND ORDER TO SUPABASE */
+
+        var response =
+            await fetch(
+                SUPABASE_URL +
+                "/rest/v1/custom_order",
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json",
+
+                        "apikey":
+                            SUPABASE_PUBLISHABLE_KEY,
+
+                        "Prefer":
+                            "return=minimal"
+
+                    },
+
+                    body: JSON.stringify({
+
+                        name: name,
+
+                        email: email,
+
+                        item: item,
+
+                        colour: colour,
+
+                        size: size,
+
+                        description: description,
+
+                        photo_url: null,
+
+                        note: note,
+
+                        status: "New"
+
+                    })
+
+                }
+            );
+
+        /* CHECK RESPONSE */
+
+        if (!response.ok) {
+
+            var errorText =
+                await response.text();
+
+            console.error(
+                "CUSTOM ORDER ERROR:",
+                errorText
+            );
+
+            alert(
+                "Sorry, your custom request could not be sent. Please try again. ♡"
+            );
+
+            return;
+
+        }
+
+        /* SUCCESS */
+
+        alert(
+            "Thank you, " +
+            name +
+            "! Your custom request has been received. ♡"
+        );
+
+        /* CLEAR FORM AFTER SUCCESS */
+
+        document
+            .querySelector(".order-form")
+            .reset();
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "CUSTOM ORDER ERROR:",
+            error
+        );
+
+        alert(
+            "Sorry, we couldn't send your custom request. Please try again. ♡"
+        );
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
